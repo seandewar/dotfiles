@@ -5,7 +5,7 @@
       "src": "https://github.com/glacambre/firenvim"
     },
     "fzf-lua": {
-      "rev": "3ff77862f6c62f7b850668435ae43aa026de8758",
+      "rev": "532d463f5c83595192fe740572d8fd6902b2217a",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "nvim-treesitter": {
@@ -41,7 +41,7 @@
       "src": "https://github.com/tpope/vim-vinegar"
     },
     "zig.vim": {
-      "rev": "29f7a9b8a4e33f936b803de0b713683ad687a6c3",
+      "rev": "1ba233de1f93ae7cf5c0903541e6ad422207b089",
       "src": "https://codeberg.org/ziglang/zig.vim"
     }
   }

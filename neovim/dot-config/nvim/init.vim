@@ -37,6 +37,7 @@ set splitbelow splitright
 set textwidth=80
 set title
 set undofile
+set updatetime=250  " LSP virttext uses CursorHold for current_line now... rip
 set wildmode=list:longest,full wildoptions-=pum
 set winborder=single
 
@@ -97,6 +98,7 @@ let g:c_no_curly_error = 1  " {}s inside []s are not always invalid.
 let g:markdown_folding = 1
 let g:qf_disable_statusline = 1
 let g:vimsyn_comment_strings = 0
+let g:loaded_nvim_dir_plugin = 1  " I still use many netrw features
 
 " With 'hidden' set, netrw buffers may have no name. This is because netrw does
 " not modify the empty buffer created by Vim when opening a directory, but
