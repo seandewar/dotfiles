@@ -12,8 +12,7 @@ local M = {
 
   --- @type table<string, string | fun(integer, integer): string>
   components = {
-    main = "%(%w %)%(%q %)"
-      .. "%(%{v:lua.require'conf.statusline'.buf_name()} %)"
+    main = "%(%w %)%(%q %)%(%f %)"
       .. "%(%{v:lua.require'conf.statusline'.qf_title()} %)"
       .. "%([%M%R%{&binary ? ',BIN' : ''}"
       .. "%{!empty(&filetype) ? ',' .. &filetype : ''}"
@@ -23,33 +22,6 @@ local M = {
     ruler = "%=%(%l,%c%V %P%)",
   },
 }
-
---- @param tp_buf integer?
-function M.buf_name(tp_buf)
-  local name = tp_buf and fn.pathshorten(fn.expand(("#%d:p:~"):format(tp_buf)))
-    or fn.expand "%:p:~:."
-  if name ~= "" then
-    return name
-  end
-
-  tp_buf = tp_buf or api.nvim_get_current_buf()
-  --- @diagnostic disable-next-line: undefined-field
-  if fn.getbufinfo(tp_buf)[1].command == 1 then
-    return "[Command Line]"
-  end
-
-  local buftype = vim.bo[tp_buf].buftype
-  if buftype == "prompt" then
-    return "[Prompt]"
-  elseif
-    buftype == "nofile"
-    or buftype == "acwrite"
-    or buftype == "terminal"
-  then
-    return "[Scratch]"
-  end
-  return "[No Name]"
-end
 
 function M.qf_title()
   local title = vim.w.quickfix_title or ""
@@ -68,6 +40,33 @@ function M.statusline()
         or component
     end)
     :join ""
+end
+
+--- @param buf integer
+local function tp_buf_name(buf)
+  local name = fn.pathshorten(fn.expand(("#%d:p:~"):format(buf)))
+    or fn.expand "%:p:~:."
+  if name ~= "" then
+    return name
+  end
+
+  buf = buf or api.nvim_get_current_buf()
+  --- @diagnostic disable-next-line: undefined-field
+  if fn.getbufinfo(buf)[1].command == 1 then
+    return "[Command Line]"
+  end
+
+  local buftype = vim.bo[buf].buftype
+  if buftype == "prompt" then
+    return "[Prompt]"
+  elseif
+    buftype == "nofile"
+    or buftype == "acwrite"
+    or buftype == "terminal"
+  then
+    return "[Scratch]"
+  end
+  return "[No Name]"
 end
 
 --- @param tp_nr integer
@@ -96,7 +95,7 @@ function M.tp_label(tp_nr)
 
   return (" %s%s"):format(
     prefix,
-    (M.buf_name(bufs[fn.tabpagewinnr(tp_nr)]) .. " "):sub(1, max_cols)
+    (tp_buf_name(bufs[fn.tabpagewinnr(tp_nr)]) .. " "):sub(1, max_cols)
   )
 end
 

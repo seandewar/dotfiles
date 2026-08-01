@@ -2,11 +2,11 @@
 " configuration; useful when wanting to use a close-to-stock but familiar Nvim.
 
 " Version check {{{1
-" TODO: rename "buffer" to "buf" in API functions when dropping 0.12 support
-if !has('nvim-0.12')
-    echohl WarningMsg
-    echomsg '[init.vim] Unsupported Nvim version, expect issues!'
+if !has('nvim-0.13')
+    echohl ErrorMsg
+    echomsg '[init.vim] Unsupported Nvim version!'
     echohl None
+    finish
 end
 
 " Enable Nvim's experimental Lua loader and UI {{{1
@@ -52,7 +52,7 @@ augroup END
 call s:SetPumMaxWidth()
 
 " A Vim bug causes glob expansion to fail with 'wildignorecase' if a parent
-" directory lacks read perms (neovim#6787). This messes up netrw on Termux.
+" directory lacks read perms (neovim#6787). E.g: messes up netrw on Termux.
 if !has('termux')
     set wildignorecase
 end
@@ -68,11 +68,7 @@ augroup END
 
 augroup conf_highlight_yank_put
     autocmd!
-    if has('nvim-0.13')
-        autocmd TextYankPost,TextPutPost * lua vim.hl.hl_op()
-    else
-        autocmd TextYankPost * lua vim.hl.on_yank()
-    endif
+    autocmd TextYankPost,TextPutPost * lua vim.hl.hl_op()
 augroup END
 
 function! s:UpdateColorColumn() abort
@@ -98,29 +94,10 @@ let g:c_no_curly_error = 1  " {}s inside []s are not always invalid.
 let g:markdown_folding = 1
 let g:qf_disable_statusline = 1
 let g:vimsyn_comment_strings = 0
-let g:loaded_nvim_dir_plugin = 1  " I still use many netrw features
-
-" With 'hidden' set, netrw buffers may have no name. This is because netrw does
-" not modify the empty buffer created by Vim when opening a directory, but
-" instead opens a new listing buffer and tries to set its name to that of the
-" empty buffer, which fails when 'hidden' is set:
-" https://github.com/neovim/neovim/issues/17841#issuecomment-1504079552.
-function s:FixNetrwBufName() abort
-    if !exists('b:netrw_curdir') | return | endif
-    let dir_bufnr = bufnr($'^{b:netrw_curdir}$')
-    " Not found for some reason or already has the correct name.
-    if dir_bufnr == -1 || dir_bufnr == bufnr() | return | endif
-    execute 'bwipeout' dir_bufnr '| file' b:netrw_curdir
-endfunction
-
-augroup conf_netrw_bufname_fix
-    autocmd!
-    autocmd FileType netrw call s:FixNetrwBufName()
-augroup END
 
 " Commands {{{1
 function! s:TabEditDir(dir) abort
-    execute 'Texplore' a:dir '| tcd' a:dir
+    execute 'tab split' a:dir '| tcd' a:dir
 endfunction
 function! s:TabEditConfigDir(bang) abort
     " I typically use GNU stow to create symlinks to my config.
@@ -141,7 +118,7 @@ command! -bar RuntimeDir call s:TabEditDir($VIMRUNTIME)
 " General Mappings {{{2
 function! s:FormatBuffer() abort
     let view = winsaveview()
-    keepjumps normal! gggqG
+    keepjumps normal! gqal
     call winrestview(view)
 endfunction
 

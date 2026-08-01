@@ -12,7 +12,7 @@ local M = {}
 local client_id_to_progress = {} --- @type table<integer, ProgressMsg>
 
 api.nvim_create_autocmd("LspProgress", {
-  group = api.nvim_create_augroup("conf_lsp_progress", {}),
+  group = api.nvim_create_augroup "conf_lsp_progress",
   callback = function(args)
     local client_id = args.data.client_id
     local client = lsp.get_client_by_id(client_id)
@@ -139,22 +139,22 @@ function M.setup_attached_buffers(client_id, detached_buf)
     end
 
     if buf_supports_method "textDocument/hover" then
-      keymap.set("n", "K", lsp.buf.hover, { buffer = buf, desc = "LSP Hover" })
+      keymap.set("n", "K", lsp.buf.hover, { buf = buf, desc = "LSP Hover" })
     else
-      pcall(keymap.del, "n", "K", { buffer = buf })
+      pcall(keymap.del, "n", "K", { buf = buf })
     end
 
     if buf_supports_method "textDocument/definition" then
-      buf_set_option("tagfunc", "v:lua.vim.lsp.tagfunc")
+      buf_set_option("tagfunc", lsp.tagfunc)
       keymap.set(
         "n",
         "gd",
         lsp.buf.definition,
-        { buffer = buf, desc = "LSP Definition" }
+        { buf = buf, desc = "LSP Definition" }
       )
     else
       buf_reset_option "tagfunc"
-      pcall(keymap.del, "n", "gd", { buffer = buf })
+      pcall(keymap.del, "n", "gd", { buf = buf })
     end
 
     if buf_supports_method "textDocument/declaration" then
@@ -162,14 +162,14 @@ function M.setup_attached_buffers(client_id, detached_buf)
         "n",
         "gD",
         lsp.buf.declaration,
-        { buffer = buf, desc = "LSP Declaration" }
+        { buf = buf, desc = "LSP Declaration" }
       )
     else
-      pcall(keymap.del, "n", "gD", { buffer = buf })
+      pcall(keymap.del, "n", "gD", { buf = buf })
     end
 
     if buf_supports_method "textDocument/completion" then
-      buf_set_option("omnifunc", "v:lua.vim.lsp.omnifunc")
+      buf_set_option("omnifunc", lsp.omnifunc)
     else
       buf_reset_option "omnifunc"
     end
@@ -182,7 +182,7 @@ function M.setup_attached_buffers(client_id, detached_buf)
       end)
     then
       -- Prefer ours.
-      buf_set_option("formatexpr", "v:lua.require'conf.lsp'.formatexpr()")
+      buf_set_option("formatexpr", M.formatexpr)
     else
       buf_reset_option "formatexpr"
     end

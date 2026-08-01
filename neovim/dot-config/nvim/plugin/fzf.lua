@@ -65,7 +65,3 @@ keymap.set("n", "<Leader>fT", "<Cmd>FzfLua tagstack<CR>")
 keymap.set("n", "<Leader>fu", "<Cmd>FzfLua undotree<CR>")
 
 keymap.set("n", "<Leader>gf", "<Cmd>FzfLua git_files<CR>")
-
-if vim.fn.has "nvim-0.13" == 0 then -- Uses vim.ui.select() in 0.13.
-  keymap.set("n", "z=", "<Cmd>FzfLua spell_suggest<CR>")
-end

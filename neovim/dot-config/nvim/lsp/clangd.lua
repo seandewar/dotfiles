@@ -48,7 +48,7 @@ return {
       desc = "clangd: Switch Between Source and Header File",
     })
     keymap.set("n", "grs", "<Cmd>ClangdSwitchSourceHeader<CR>", {
-      buffer = buf,
+      buf = buf,
       desc = "clangd: Switch Between Source and Header File",
     })
 
@@ -57,10 +57,10 @@ return {
         "conf_lsp_attach_detach",
         { clear = false }
       ),
-      buffer = buf,
+      buf = buf,
       callback = function(args)
         if args.data.client_id == client.id then
-          keymap.del("n", "grs", { buffer = buf })
+          keymap.del("n", "grs", { buf = buf })
           api.nvim_buf_del_user_command(buf, "ClangdSwitchSourceHeader")
           return true -- Delete this autocmd.
         end

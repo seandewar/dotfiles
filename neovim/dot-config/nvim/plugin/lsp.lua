@@ -19,7 +19,7 @@ lsp.config("*", {
   end,
 })
 
-local attach_group = api.nvim_create_augroup("conf_lsp_attach_detach", {})
+local attach_group = api.nvim_create_augroup "conf_lsp_attach_detach"
 api.nvim_create_autocmd("LspAttach", {
   group = attach_group,
   callback = function(args)

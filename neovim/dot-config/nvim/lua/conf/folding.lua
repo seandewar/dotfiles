@@ -16,13 +16,13 @@ local function set_opts(buf, type)
 
   if type == M.type.TREESITTER then
     foldmethod = "expr"
-    foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    foldexpr = vim.treesitter.foldexpr
   elseif type == M.type.LSP then
     foldmethod = "expr"
-    foldexpr = "v:lua.vim.lsp.foldexpr()"
+    foldexpr = vim.lsp.foldexpr
     -- LSP supports &foldtext showing the "collapsedText" from the server, but I
     -- prefer using my &foldtext's global value instead.
-    -- foldtext = "v:lua.vim.lsp.foldtext()"
+    -- foldtext = vim.lsp.foldtext
   end
 
   --- @param win integer
@@ -50,11 +50,11 @@ local function set_opts(buf, type)
       if api.nvim_win_get_buf(win) == buf then
         set_onebuf_opts(win)
       else
-        local augroup = api.nvim_create_augroup("conf_folding_win_" .. win, {})
+        local augroup = api.nvim_create_augroup("conf_folding_win_" .. win)
 
         api.nvim_create_autocmd("BufEnter", {
           group = augroup,
-          buffer = buf,
+          buf = buf,
           callback = function()
             if api.nvim_get_current_win() == win then
               set_onebuf_opts(0)

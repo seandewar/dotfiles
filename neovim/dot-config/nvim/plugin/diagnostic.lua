@@ -23,7 +23,7 @@ require("conf.statusline").components.diagnostic = function(_, stl_win)
 end
 
 api.nvim_create_autocmd("DiagnosticChanged", {
-  group = api.nvim_create_augroup("conf_diagnostic_statusline", {}),
+  group = api.nvim_create_augroup "conf_diagnostic_statusline",
   command = "redrawstatus!",
 })
 

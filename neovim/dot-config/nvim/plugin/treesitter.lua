@@ -20,7 +20,7 @@ end, {
 -- ending with commands that consume bars or other lines (like :autocmd, which
 -- was used by zig.vim).
 api.nvim_create_autocmd("FileType", {
-  group = api.nvim_create_augroup("conf_treesitter", {}),
+  group = api.nvim_create_augroup "conf_treesitter",
   callback = function(args)
     local lang = treesitter.language.get_lang(vim.bo[args.buf].filetype)
     if
@@ -67,7 +67,7 @@ api.nvim_create_autocmd("FileType", {
             "textobjects"
           )
         end, {
-          buffer = args.buf,
+          buf = args.buf,
           desc = "Tree-sitter " .. goto_fn_name .. " of @" .. capture_name,
         })
 
@@ -87,7 +87,7 @@ api.nvim_create_autocmd("FileType", {
             "textobjects"
           )
         end, {
-          buffer = args.buf,
+          buf = args.buf,
           desc = "Tree-sitter select_textobject of @" .. capture_name,
         })
 
