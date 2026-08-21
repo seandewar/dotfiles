@@ -94,6 +94,8 @@ let g:c_no_curly_error = 1  " {}s inside []s are not always invalid.
 let g:markdown_folding = 1
 let g:qf_disable_statusline = 1
 let g:vimsyn_comment_strings = 0
+" TODO: remove when actually disabled by default
+let g:loaded_netrw = 1  " Prefer Nvim's dir plugin over netrw.
 
 " Commands {{{1
 function! s:TabEditDir(dir) abort

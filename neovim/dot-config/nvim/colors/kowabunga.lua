@@ -141,10 +141,8 @@ local p = setmetatable({
   bg3               = oklch(0.2785, 0.0205, 285.10),
 
   fg0               = oklch(0.8250, 0.0112,  93.58),
-  fg0_kumo          = oklch(0.8150, 0.0315, 277.23),
   fg0_nami          = oklch(0.7875, 0.0300, 230.52),
-  fg0_matsu         = oklch(0.7500, 0.0564, 181.30),
-  fg0_yamabuki      = oklch(0.7500, 0.0540,  79.86),
+  fg0_matsu         = oklch(0.7675, 0.0464, 181.30),
   fg0_moe           = oklch(0.7500, 0.0681, 129.90),
   fg0_hasu          = oklch(0.7500, 0.0619, 332.72),
   fg1               = oklch(0.6000, 0.0061, 115.88),
@@ -295,7 +293,7 @@ hl("Number", "Constant")
 hl("Boolean", "Constant")
 hl("Float", "Number")
 hl("Identifier", { fg = p.fg0 })
-hl("Function", { fg = p.fg0_kumo })
+hl("Function", "Identifier")
 hl("Statement", "Keyword")
 hl("Conditional", "Statement")
 hl("Repeat", "Statement")
@@ -303,7 +301,7 @@ hl("Label", "Statement")
 hl("Operator", { fg = p.fg0 })
 hl("Keyword", { fg = p.fg0_hasu })
 hl("Exception", "Statement")
-hl("PreProc", { fg = p.fg0_yamabuki })
+hl("PreProc", { fg = p.fg0_hasu })
 hl("Include", "PreProc")
 hl("Define", "PreProc")
 hl("Macro", "PreProc")

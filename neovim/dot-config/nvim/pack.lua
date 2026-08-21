@@ -10,7 +10,6 @@ api.nvim_create_autocmd("PackChanged", {
 
 pack.add({
   "https://github.com/tpope/vim-dispatch",
-  "https://github.com/tpope/vim-repeat",
   "https://github.com/tpope/vim-surround",
 
   -- Git integration.
