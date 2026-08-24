@@ -1,15 +1,15 @@
 local api = vim.api
 local keymap = vim.keymap
-local treesitter = vim.treesitter
+local ts = vim.treesitter
 
-api.nvim_create_user_command("TSStart", function(_)
-  treesitter.start()
+api.nvim_create_user_command("TSStart", function()
+  ts.start()
 end, {
   bar = true,
   desc = "Start tree-sitter highlighting in the current buffer",
 })
-api.nvim_create_user_command("TSStop", function(_)
-  treesitter.stop()
+api.nvim_create_user_command("TSStop", function()
+  ts.stop()
 end, {
   bar = true,
   desc = "Stop tree-sitter highlighting in the current buffer",
@@ -22,7 +22,7 @@ end, {
 api.nvim_create_autocmd("FileType", {
   group = api.nvim_create_augroup "conf_treesitter",
   callback = function(args)
-    local lang = treesitter.language.get_lang(vim.bo[args.buf].filetype)
+    local lang = ts.language.get_lang(vim.bo[args.buf].filetype)
     if
       not lang
       or #api.nvim_get_runtime_file(("parser/%s.*"):format(lang), false) == 0
@@ -30,7 +30,7 @@ api.nvim_create_autocmd("FileType", {
       return
     end
 
-    if treesitter.query.get(lang, "folds") then
+    if ts.query.get(lang, "folds") then
       local folding = require "conf.folding"
       folding.enable(args.buf, folding.type.TREESITTER)
 
@@ -41,7 +41,7 @@ api.nvim_create_autocmd("FileType", {
       )
     end
 
-    local to_query = treesitter.query.get(lang, "textobjects")
+    local to_query = ts.query.get(lang, "textobjects")
     if to_query then
       local captures_set = vim.iter(to_query.captures):fold({}, function(acc, c)
         acc[c] = true
@@ -52,7 +52,7 @@ api.nvim_create_autocmd("FileType", {
       -- is already parsed (and the tree is up-to-date). That may not be true
       -- if, for example, tree-sitter highlighting is disabled.
       local function parse_curbuf()
-        assert(treesitter.get_parser(0, lang)):parse()
+        assert(ts.get_parser(0, lang)):parse()
       end
 
       local function define_move_map(lhs, capture_name, goto_fn_name)
@@ -116,9 +116,9 @@ api.nvim_create_autocmd("FileType", {
       not vim.b[args.buf].ts_highlight
       -- Don't do it for Vim script, as it's hit-or-miss.
       and lang ~= "vim"
-      and treesitter.query.get(lang, "highlights")
+      and ts.query.get(lang, "highlights")
     then
-      treesitter.start(args.buf, lang)
+      ts.start(args.buf, lang)
 
       vim.b[args.buf].undo_ftplugin = "call v:lua.vim.treesitter.stop()\n"
         .. (vim.b[args.buf].undo_ftplugin or "")

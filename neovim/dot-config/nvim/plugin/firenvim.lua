@@ -2,9 +2,6 @@ if not vim.g.started_by_firenvim then
   return
 end
 
-local fn = vim.fn
-local keymap = vim.keymap
-
 vim.o.cmdheight = 0
 
 vim.filetype.add {
@@ -25,5 +22,5 @@ vim.g.firenvim_config = {
   },
 }
 
-keymap.set("n", "<Esc><Esc>", fn["firenvim#focus_page"])
-keymap.set("n", "<C-Z>", fn["firenvim#hide_frame"])
+vim.keymap.set("n", "<Esc><Esc>", "<Cmd>call firenvim#focus_page()<CR>")
+vim.keymap.set("n", "<C-Z>", "<Cmd>call firenvim#hide_frame()<CR>")

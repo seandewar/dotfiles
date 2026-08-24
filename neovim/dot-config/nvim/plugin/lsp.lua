@@ -1,7 +1,7 @@
 local api = vim.api
-local keymap = vim.keymap
 local log = vim.log
 local lsp = vim.lsp
+local map = vim.keymap.set
 
 if not vim.g.started_by_firenvim then
   lsp.enable {
@@ -49,31 +49,29 @@ lsp.codelens.enable()
 
 -- These mappings, like the Nvim defaults, mostly override "gr" for LSP stuff.
 -- (Many are set to use fzf-lua handlers instead)
-keymap.set({ "n", "x" }, "grf", function()
+map({ "n", "x" }, "grf", function()
   lsp.buf.format { async = true }
-end, {
-  desc = "LSP Format",
-})
+end, { desc = "LSP Format" })
 
-keymap.set("n", "grr", function()
+map("n", "grr", function()
   require("fzf-lua").lsp_references()
 end, { desc = "LSP References" })
 
-keymap.set("n", "grw", function()
+map("n", "grw", function()
   require("fzf-lua").lsp_live_workspace_symbols()
 end, { desc = "LSP Workspace Symbols" })
 
 local function document_symbols()
   require("fzf-lua").lsp_document_symbols()
 end
-keymap.set("n", "gO", document_symbols, { desc = "LSP Document Symbols" })
-keymap.set("n", "grd", document_symbols, { desc = "LSP Document Symbols" })
+map("n", "gO", document_symbols, { desc = "LSP Document Symbols" })
+map("n", "grd", document_symbols, { desc = "LSP Document Symbols" })
 
-keymap.set("n", "<C-S>", lsp.buf.signature_help, {
-  desc = "LSP Signature Help",
-})
+map("n", "<C-S>", function()
+  lsp.buf.signature_help()
+end, { desc = "LSP Signature Help" })
 
-keymap.set("n", "grh", function()
+map("n", "grh", function()
   if #lsp.get_clients { bufnr = 0, method = "textDocument/inlayHint" } == 0 then
     vim.notify(
       "No clients attached to this buffer support inlay hints",

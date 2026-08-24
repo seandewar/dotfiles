@@ -562,6 +562,8 @@ hl("vimWildcardStar", "SpecialChar")
 -- $VIMRUNTIME/syntax/lua.vim {{{1
 hl("luaFunction", "Keyword")
 hl("luaTable", "Delimiter")
+hl("luaOperator", "Keyword") -- Keyword operators use this (and, or, etc)...
+hl("luaSymbolOperator", "Operator") -- ...so don't want this link to luaOperator
 
 -- $VIMRUNTIME/syntax/git.vim {{{1
 hl("gitHash", "Number") -- Was Identifier, which we don't specially highlight.

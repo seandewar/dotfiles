@@ -119,7 +119,7 @@ function M.setup_attached_buffers(client_id, detached_buf)
     --- @return boolean
     --- @nodiscard
     local function buf_supports_method(method, filter)
-      filter = filter or function(_)
+      filter = filter or function()
         return true
       end
       return vim.iter(buf_clients):filter(filter):any(function(c)
