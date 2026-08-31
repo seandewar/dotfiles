@@ -225,15 +225,15 @@ end
 -- From :h edit-repeat.
 do
   local last ---@type vim.event.cmdatom.data?
-  local maxseq = {} ---@type table<integer, integer>
 
   api.nvim_create_autocmd("CmdAtom", {
     group = api.nvim_create_augroup "conf_edit_repeat",
     callback = function(ev)
       local is_redo_or_undo = ev.data.changed
-        and (ev.data.undoseq or 0) <= (maxseq[ev.buf] or 0)
+        and (ev.data.undoseq or 0) <= (vim.b[ev.buf].maxseq or 0)
+      vim.b[ev.buf].maxseq =
+        math.max(vim.b[ev.buf].maxseq or 0, ev.data.undoseq or 0)
 
-      maxseq[ev.buf] = fn.undotree(ev.buf).seq_last
       if ev.data.changed and not is_redo_or_undo and ev.data.lhs ~= "." then
         last = ev.data
       end
