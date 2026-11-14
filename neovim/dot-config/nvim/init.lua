@@ -179,6 +179,7 @@ end)
 
 map("n", "<Leader>s", "<Cmd>setlocal spell!<CR>")
 map("n", "gV", "`[v`]")
+map("n", "-", "<Plug>(nvim-dir-up)")
 
 -- Swap the behaviour of k, j, <Up>, <Down> to use display lines when wrapped.
 map("n", "k", "gk")

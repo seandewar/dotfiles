@@ -143,6 +143,7 @@ local p = setmetatable({
   fg0               = oklch(0.8250, 0.0112,  93.58),
   fg0_nami          = oklch(0.7875, 0.0300, 230.52),
   fg0_matsu         = oklch(0.7675, 0.0464, 181.30),
+  fg0_yamabuki      = oklch(0.7675, 0.0450,  96.50),
   fg0_moe           = oklch(0.7500, 0.0681, 129.90),
   fg0_hasu          = oklch(0.7500, 0.0619, 332.72),
   fg1               = oklch(0.6000, 0.0061, 115.88),
@@ -286,14 +287,14 @@ hl("Tooltip", "Pmenu") -- Unused
 
 -- Syntax groups (:h group-name) {{{1
 hl("Comment", base_comment)
-hl("Constant", { fg = p.fg0_nami })
+hl("Constant", { fg = p.fg0_yamabuki })
 hl("String", base_string)
 hl("Character", "String")
 hl("Number", "Constant")
 hl("Boolean", "Constant")
 hl("Float", "Number")
 hl("Identifier", { fg = p.fg0 })
-hl("Function", "Identifier")
+hl("Function", { fg = p.fg0_nami })
 hl("Statement", "Keyword")
 hl("Conditional", "Statement")
 hl("Repeat", "Statement")
