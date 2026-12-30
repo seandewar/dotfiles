@@ -167,6 +167,7 @@ local p = setmetatable({
   bg_diff_delete    = oklch(0.2500, 0.0586,  24.86),
   bg_diff_change    = oklch(0.2500, 0.0247, 228.33),
   bg_diff_change_em = oklch(0.3500, 0.0461, 228.33),
+  bg_markup_raw     = oklch(0.2535, 0.0300, 285.10),
 }, p_mt)
 
 local base_comment = { fg = p.fg1 }
@@ -471,7 +472,7 @@ hl("@markup.link", "Underlined")
 hl("@markup.link.label", "@markup.link")
 hl("@markup.link.url", "@markup.link")
 
-hl("@markup.raw", "Special")
+hl("@markup.raw", { fg = p.fg0, bg = p.bg_markup_raw })
 hl("@markup.raw.block", "@markup.raw")
 
 hl("@markup.list", "Special")

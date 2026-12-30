@@ -1,19 +1,19 @@
 {
   "plugins": {
     "firenvim": {
-      "rev": "302c105ff79c51d3d362eb37210f95f65285926d",
+      "rev": "cfea108384e793d415b2b574add4f147039372a9",
       "src": "https://github.com/glacambre/firenvim"
     },
     "fzf-lua": {
-      "rev": "ded1c96d3d9d74634287d722431c26690968a4bf",
+      "rev": "14d424a8b8a1deae8fa85f2c19c75a01a09b9cb8",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "nvim-treesitter": {
-      "rev": "04f17886f75416dfdc25374c950a52c63f0e98fe",
+      "rev": "a8431a648b04037e054facbc59e6f16d352aebc8",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
-      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
+      "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
     },
     "vim-dispatch": {
@@ -33,7 +33,7 @@
       "src": "https://github.com/tpope/vim-surround"
     },
     "zig.vim": {
-      "rev": "73c2ffe85081993017efcee4d22d623eb0a6bc32",
+      "rev": "1a7203c9986c56a6e872b74569780181f6e5e2e8",
       "src": "https://codeberg.org/ziglang/zig.vim"
     }
   }
